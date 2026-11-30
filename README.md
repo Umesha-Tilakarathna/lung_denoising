@@ -1,8 +1,10 @@
 # Heart–Lung Sound Separation and Wheeze Preservation
 
-Research repository accompanying the manuscript **“Evaluating Lung-Sound Extraction Techniques for Cardiac-Interference Suppression and Wheeze Preservation.”**
+Research repository accompanying the accepted paper **“Evaluating Lung-Sound Extraction Techniques for Cardiac-Interference Suppression and Wheeze Preservation.”**
 
 This project investigates single-channel heart–lung sound separation for digital auscultation, with particular emphasis on suppressing cardiac interference while preserving clinically relevant respiratory sound characteristics. It compares classical signal processing and learning-based techniques under a common experimental framework and evaluates both source reconstruction and wheeze-related spectral concentration.
+
+**Publication status:** Accepted; forthcoming (2026).
 
 ## Motivation
 
@@ -70,11 +72,86 @@ where $G_{\mathrm{ref}}$, $G_{\mathrm{mix}}$, and $G_{\mathrm{sep}}$ are the Gin
 
 This measure assesses recovery of reference-like spectral concentration rather than directly verifying individual wheeze events or diagnostic performance.
 
-## Main Findings
+## Results
 
-The NMF-based deep learning approach achieved the strongest overall lung-sound reconstruction, while iterative wavelet separation was the strongest training-free alternative. The Gini-index analysis further demonstrated the importance of considering both the proportion of recordings showing improvement and the magnitude of spectral recovery.
+### Lung-sound reconstruction
 
-<!-- Optional: add quantitative results and manuscript figures here after confirming that they are cleared for public release. -->
+All four methods were evaluated on the same 750 held-out synthetic mixtures. The NMF-based deep learning method achieved the highest lung-signal correlation, SNR, SDR and SAR within each of the five heart-sound classes. The wavelet-based method was the strongest training-free approach.
+
+The following table reports the class-wise lung-signal results from the accepted manuscript.
+
+| Heart class | Method | LS correlation | SNR (dB) | SDR (dB) | SIR (dB) | SAR (dB) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| Normal | Chebyshev | 0.31 | -3.20 | 6.48 | 16.28 | 7.16 |
+| Normal | EMD–FFT | 0.61 | 0.41 | -1.73 | 7.43 | -0.01 |
+| Normal | Wavelet | 0.81 | 5.23 | 4.15 | 15.28 | 4.77 |
+| Normal | NMF–DL | **0.95** | **11.84** | **12.14** | **18.42** | **13.84** |
+| AS | Chebyshev | 0.31 | -3.15 | 6.45 | 15.39 | 7.33 |
+| AS | EMD–FFT | 0.44 | -2.54 | -5.56 | -0.12 | -0.76 |
+| AS | Wavelet | 0.83 | 5.89 | 5.10 | **17.31** | 5.68 |
+| AS | NMF–DL | **0.91** | **8.89** | **8.99** | 11.97 | **13.03** |
+| MR | Chebyshev | 0.29 | -3.55 | 6.63 | **17.79** | 7.16 |
+| MR | EMD–FFT | 0.53 | -0.74 | -3.37 | 4.25 | -0.88 |
+| MR | Wavelet | 0.80 | 4.84 | 3.79 | 14.17 | 4.74 |
+| MR | NMF–DL | **0.93** | **10.35** | **10.86** | 15.55 | **13.64** |
+| MS | Chebyshev | 0.28 | -3.40 | 7.12 | 17.43 | 7.80 |
+| MS | EMD–FFT | 0.61 | 0.23 | -1.85 | 6.85 | -0.02 |
+| MS | Wavelet | 0.84 | 6.09 | 5.35 | **18.34** | 5.75 |
+| MS | NMF–DL | **0.94** | **10.56** | **11.13** | 16.02 | **13.47** |
+| MVP | Chebyshev | 0.30 | -3.55 | 6.60 | **20.29** | 6.90 |
+| MVP | EMD–FFT | 0.56 | -0.91 | -2.97 | 3.41 | 0.34 |
+| MVP | Wavelet | 0.83 | 5.98 | 5.18 | 18.36 | 5.52 |
+| MVP | NMF–DL | **0.93** | **10.46** | **10.92** | 15.00 | **13.91** |
+
+Across all five cardiac classes, NMF–DL achieved mean LS correlation of **0.934**, SNR of **10.421 dB**, SDR of **10.805 dB**, and SAR of **13.578 dB**. The wavelet method achieved mean LS correlation of 0.819 and SNR of 5.605 dB.
+
+### Time-domain comparison
+
+![Mixed heart–lung signal, clean references, and lung estimates from all four methods](figures/signal_plot_v3.png)
+
+*Representative synthetic mixture: the wavelet and NMF-based estimates more closely follow the reference lung waveform than the Chebyshev and EMD–FFT outputs.*
+
+### Power spectral density comparison
+
+<p align="center">
+  <img src="figures/psd.png" alt="Power spectral density comparison of the four lung estimates and reference sources" width="700">
+</p>
+
+*Estimated lung-signal spectra compared with the reference lung and heart spectra for the same representative mixture.*
+
+### Heart-sound reconstruction
+
+<p align="center">
+  <img src="figures/heart_corr.jpeg" alt="Class-wise mean heart-signal correlation" width="650">
+</p>
+
+| Method | Mean heart-signal correlation |
+| --- | ---: |
+| NMF-based deep learning | **0.966** |
+| Wavelet | 0.908 |
+| EMD–FFT | 0.656 |
+| Chebyshev | 0.088 |
+
+### Wheeze-related spectral preservation
+
+Each scatter plot compares mixing-induced Gini error (horizontal axis) with residual post-separation error (vertical axis). Points below the identity line indicate improvement; points above it indicate deterioration.
+
+| NMF-based deep learning | Wavelet-based method |
+| :---: | :---: |
+| ![NMF–DL Gini error recovery](figures/nmf_deep_learning_gini.png) | ![Wavelet Gini error recovery](figures/wavelet_gini.png) |
+| **EMD–FFT** | **Chebyshev filtering** |
+| ![EMD–FFT Gini error recovery](figures/emd_fft_gini.png) | ![Chebyshev Gini error recovery](figures/chebyshev_gini.png) |
+
+| Method | Recordings | Closer to reference (%) | Farther from reference (%) | Mean Gini-error recovery ± SD |
+| --- | ---: | ---: | ---: | ---: |
+| NMF-based deep learning | 320 | 70.9 | 29.1 | **0.0321 ± 0.0581** |
+| Wavelet | 320 | 62.8 | 37.2 | 0.0238 ± 0.0630 |
+| EMD–FFT | 320 | 46.6 | 53.4 | -0.0076 ± 0.0868 |
+| Chebyshev | 320 | **87.5** | 12.5 | 0.0017 ± 0.0018 |
+
+Although Chebyshev filtering moved the largest proportion of recordings closer to the reference Gini index, the magnitude of improvement was negligible. NMF–DL achieved the largest mean Gini-error recovery and the strongest overall signal reconstruction. These results motivate joint interpretation of signal-level and feature-specific metrics rather than reliance on any single measure.
+
+*Figures and numerical results are from the accepted author manuscript.*
 
 ## Repository Usage
 
@@ -90,7 +167,7 @@ Implementation-specific documentation will be added alongside the code.
 
 This repository is intended for research and is not a clinically validated diagnostic tool.
 
-## Associated Manuscript
+## Associated Paper
 
 **Evaluating Lung-Sound Extraction Techniques for Cardiac-Interference Suppression and Wheeze Preservation**
 
@@ -98,7 +175,9 @@ Umesha Tilakarathna, Poorna Ajendra, Theekshana Dineth, Roshan Godaliyadda, and 
 
 University of Peradeniya, Sri Lanka.
 
-<!-- Add the publication venue, DOI, and BibTeX citation once publicly available. -->
+**Status:** Accepted; publication forthcoming.
+
+<!-- Add the confirmed publication venue, DOI, and BibTeX citation once available. -->
 
 ## References
 
@@ -111,4 +190,4 @@ University of Peradeniya, Sri Lanka.
 
 ## Data and Code Licensing
 
-The source datasets are subject to their respective terms of use. Obtain the recordings from their original providers and verify the applicable permissions before redistributing data or trained models. See the repository's license, if provided, for the terms applicable to the code.
+The source datasets are subject to their respective terms of use. Obtain the recordings from their original providers and verify the applicable permissions before redistributing data or trained models. See the repository's license, if provided, for the terms applicable to the code. The paper figures are attributed to the accepted author manuscript and are subject to the applicable publication agreement; a code license does not automatically license the figures or datasets.
