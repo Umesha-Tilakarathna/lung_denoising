@@ -166,14 +166,13 @@ lung_separation/
     emd_fft.py        # Original 4-kHz Mondal filter
     wavelet.py        # Final WTST-NST core
   gini/
-    gini.py           # Finite-sample Gini statistic
     gini_refined.py   # ONMF-based wheeze spectrum
     spectral.py       # Legacy mean-magnitude spectrum
     evaluation.py     # Four-signal Gini metrics and error recovery
   separation.py       # Shared denoising interface
   audio.py            # WAV loading and saving
   cli.py              # Denoising and Gini batch commands
-figures/              # Accepted manuscript figures (no plotting scripts)
+figures/              # Accepted manuscript figures
 tests/                # Synthetic smoke tests
 requirements.txt
 ```
