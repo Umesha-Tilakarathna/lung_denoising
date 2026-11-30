@@ -2,8 +2,7 @@
 from __future__ import annotations
 from typing import Any, Callable
 import numpy as np
-from .gini import spectral_gini
-from .gini_refined import refined_wheeze_spectrum
+from .gini_refined import spectral_gini, refined_wheeze_spectrum
 from .spectral import mean_magnitude_spectrum
 
 DEFAULT_CONFIG = {
